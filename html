@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My 2027 Calendar 🌷</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #fff8f5;
+    font-family: 'Quicksand', sans-serif;
+    color: #65545b;
+    padding: 30px 6%;
+}
+
+header {
+    text-align: center;
+    padding: 45px 15px;
+    background: linear-gradient(135deg, #f8dce7, #eee2fa, #fff0df);
+    border-radius: 30px;
+    margin-bottom: 45px;
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 55px;
+    color: #9b667e;
+}
+
+header p {
+    margin-top: 12px;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+.decoration {
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.year {
+    font-size: 22px;
+    color: #b27d95;
+    margin-top: 10px;
+}
+
+.months {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.month {
+    background: white;
+    padding: 22px;
+    border-radius: 22px;
+    box-shadow: 0 6px 22px rgba(190, 143, 162, 0.12);
+    transition: 0.3s;
+}
+
+.month:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(190, 143, 162, 0.2);
+}
+
+.month h2 {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    color: #b27691;
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.days, .dates {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    gap: 7px;
+}
+
+.days span {
+    font-size: 11px;
+    font-weight: 700;
+    color: #bd8ba1;
+    padding-bottom: 9px;
+}
+
+.date {
+    font-size: 12px;
+    padding: 9px 0;
+    border-radius: 50%;
+    position: relative;
+}
+
+.date.weekend {
+    background: #fce3ed;
+    color: #c36d91;
+    font-weight: 700;
+}
+
+.date.empty {
+    visibility: hidden;
+}
+
+.date.festival {
+    background: #f9e9bd;
+    color: #9c7132;
+    font-weight: 700;
+}
+
+.date.today-event::after {
+    content: "♥";
+    position: absolute;
+    font-size: 8px;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #e58cae;
+}
+
+.events {
+    margin-top: 18px;
+    border-top: 1px solid #f4e7ed;
+    padding-top: 12px;
+    font-size: 11px;
+    line-height: 2;
+}
+
+.events strong {
+    color: #b27691;
+}
+
+.legend {
+    text-align: center;
+    margin: 35px 0;
+    font-size: 13px;
+}
+
+.legend span {
+    margin: 0 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 10px;
+    color: #b27691;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+}
+
+@media(max-width: 900px) {
+    .months {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 580px) {
+    body {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 37px;
+    }
+
+    .months {
+        grid-template-columns: 1fr;
+    }
+
+    .month {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="decoration">🌸 🦋 🌷</div>
+    <h1>My Lovely Calendar</h1>
+    <div class="year">✧ 2027 ✧</div>
+    <p>A YEAR FULL OF LITTLE MOMENTS & BIG DREAMS</p>
+</header>
+
+<div class="legend">
+    <span>🩷 Weekend</span>
+    <span>💛 Festival</span>
+    <span>🌸 Special Day</span>
+</div>
+
+<div class="months" id="calendar"></div>
+
+<footer>
+    Made with ♡ and a little bit of magic
+    <br>
+    <small>Make every day beautiful ✨</small>
+</footer>
+
+<script>
+const year = 2027;
+
+const festivals = {
+    "0-1": "New Year's Day",
+    "0-14": "Makar Sankranti",
+    "0-26": "Republic Day",
+    "1-14": "Valentine's Day",
+    "2-6": "Maha Shivaratri",
+    "2-10": "Ramadan begins*",
+    "2-22": "Holi",
+    "2-26": "Good Friday",
+    "3-14": "Baisakhi",
+    "3-15": "Tamil New Year",
+    "4-1": "Labour Day",
+    "4-9": "Mother's Day",
+    "5-5": "Eid al-Adha*",
+    "5-21": "International Yoga Day",
+    "6-4": "Friendship Day",
+    "7-15": "Independence Day",
+    "7-26": "Raksha Bandhan",
+    "8-4": "Janmashtami",
+    "8-5": "Teachers' Day",
+    "8-14": "Ganesh Chaturthi",
+    "9-2": "Gandhi Jayanti",
+    "9-9": "World Mental Health Day",
+    "9-8": "Navratri begins",
+    "9-20": "Dussehra",
+    "10-4": "Diwali",
+    "10-14": "Children's Day",
+    "10-24": "Guru Nanak Jayanti",
+    "11-25": "Christmas",
+    "11-31": "New Year's Eve"
+};
+
+const monthNames = [
+    "January", "February", "March", "April",
+    "May", "June", "July", "August",
+    "September", "October", "November", "December"
+];
+
+const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+const calendar = document.getElementById("calendar");
+
+monthNames.forEach((month, index) => {
+
+    const firstDay = new Date(year, index, 1).getDay();
+    const totalDays = new Date(year, index + 1, 0).getDate();
+
+    let datesHTML = "";
+
+    for (let i = 0; i < firstDay; i++) {
+        datesHTML += '<span class="date empty">0</span>';
+    }
+
+    for (let day = 1; day <= totalDays; day++) {
+
+        const weekday = new Date(year, index, day).getDay();
+
+        const festival = festivals[`${index}-${day}`];
+
+        let classes = "date";
+
+        if (weekday === 0 || weekday === 6) {
+            classes += " weekend";
+        }
+
+        if (festival) {
+            classes += " festival";
+        }
+
+        datesHTML += `
+            <span class="${classes}" title="${festival || ""}">
+                ${day}
+            </span>
+        `;
+    }
+
+    let monthEvents = "";
+
+    Object.keys(festivals).forEach(key => {
+        const [monthIndex, day] = key.split("-").map(Number);
+
+        if (monthIndex === index) {
+            monthEvents += `
+                <div>💛 ${day} — ${festivals[key]}</div>
+            `;
+        }
+    });
+
+    const monthCard = `
+        <div class="month">
+            <h2>${month} ♡</h2>
+
+            <div class="days">
+                ${dayNames.map(day => `<span>${day}</span>`).join("")}
+            </div>
+
+            <div class="dates">
+                ${datesHTML}
+            </div>
+
+            <div class="events">
+                <strong>✨ Special Days</strong>
+                ${monthEvents || "<div>🌷 Make your own memories!</div>"}
+            </div>
+        </div>
+    `;
+
+    calendar.innerHTML += monthCard;
+});
+
+</script>
+
+</body>
+</html>
